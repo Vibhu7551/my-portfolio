@@ -61,6 +61,15 @@ html.dark { color-scheme: dark; }
 .dark main :is(h1, h2, h3, h4, h5, h6) { color: #f9fafb; }
 
 
+/* Exceptions back to first style: Resume accordion cards + Home hero skill
+   chips are solid filled, no green outline. Main buttons stay outline. */
+html body main section span[class*="rounded-full"][class*="px-4"] { background-color: #111827 !important; border-color: #111827 !important; color: #ffffff !important; }
+html body main section span[class*="rounded-full"][class*="px-4"]:hover { background-color: #059669 !important; border-color: #059669 !important; color: #ffffff !important; }
+html body main button[class*="w-full"]:not([class*="rounded-full"]) { background-color: #f3f4f6 !important; border-color: transparent !important; color: #111827 !important; }
+html body main button[class*="w-full"]:not([class*="rounded-full"]):hover, html body main button[class*="w-full"]:not([class*="rounded-full"]):focus-visible { background-color: #d1fae5 !important; border-color: transparent !important; color: #065f46 !important; }
+html.dark body main button[class*="w-full"]:not([class*="rounded-full"]) { background-color: #1f2937 !important; border-color: transparent !important; color: #f9fafb !important; }
+html.dark body main button[class*="w-full"]:not([class*="rounded-full"]):hover, html.dark body main button[class*="w-full"]:not([class*="rounded-full"]):focus-visible { background-color: #374151 !important; border-color: transparent !important; color: #ffffff !important; }
+
 /* Outline buttons site-wide: transparent inside, accent border + text;
    colour fills in on hover/focus and text turns white. Brand hovers
    (LinkedIn blue / GitHub black) above still win for those buttons. */
