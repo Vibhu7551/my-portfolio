@@ -61,6 +61,10 @@ html.dark { color-scheme: dark; }
 .dark main :is(h1, h2, h3, h4, h5, h6) { color: #f9fafb; }
 
 
+/* Uniform emerald normally; brand colour on hover where a brand exists */
+html main a[class*="rounded"][href*="linkedin.com"]:hover, html main a[class*="rounded"][href*="linkedin.com"]:focus-visible { background-color: #0a66c2 !important; border-color: #0a66c2 !important; color: #ffffff !important; }
+html main a[class*="rounded"][href*="github.com"]:hover, html main a[class*="rounded"][href*="github.com"]:focus-visible { background-color: #111827 !important; border-color: #111827 !important; color: #ffffff !important; }
+
 /* One consistent emerald style for pill link-button groups on every page
    (Home CTAs, Contact GitHub/LinkedIn, resume download). Hover darkens. */
 main a[class*="rounded-full"] { background-color: #059669 !important; background-image: none !important; color: #ffffff !important; border-color: #059669 !important; }
