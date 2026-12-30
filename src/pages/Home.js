@@ -32,11 +32,9 @@ const certificates = [
     forWhat: "Internship in Basics of Programming in Web Technology at ZeroSoft Technologies - QA internship work covering functional and regression testing, API testing with Postman, SQL validation and defect tracking.",
     issuer: "ZeroSoft Technologies",
     date: "July 2023",
-    credential: null,
+    credential: "https://www.linkedin.com/in/vibhu-n-b91b16217/",
   },
-];
-
-const learning = [
+  {     name: "Certificate of Participation — IMSTEM 2025",     forWhat: "Attending and giving an oral presentation of the paper 'Enhancing Palm Leaves Manuscript Recognition using Capsule Networks (CapsNet) in Deep Learning Approaches' at the International Conference on Innovations in Materials Science, Technology, Engineering and Management for Sustainable Development (IMSTEM)-2025, jointly organised by the Department of Science, St. Joseph's College of Engineering, OMR, Chennai and RSP Research Hub, Coimbatore, on 30 & 31 March 2025.",     issuer: "St. Joseph's College of Engineering, OMR, Chennai (with RSP Research Hub, Coimbatore)",     date: "30 & 31 March 2025 (conference dates shown on the certificate)",     credential: "https://www.linkedin.com/feed/update/urn:li:activity:7356369266109005824/",   },   {     name: "Certificate of Publication — IRJAEH",     forWhat: "Publication of the manuscript 'Enhancing Palm Leaves Manuscript Recognition Using Capsule Networks (CapsNet) in Deep Learning Approaches' in the International Research Journal on Advanced Engineering Hub (IRJAEH), Volume 03, Issue 04, April 2025 (e-ISSN 2584-2137).",     issuer: "International Research Journal on Advanced Engineering Hub (IRJAEH)",     date: "April 2025",     credential: "https://www.linkedin.com/feed/update/urn:li:activity:7356366549533839362/",   }, ];  const learning = [
   ["Manual testing", "Test cases, scenarios and asking: what can go wrong here?"],
   ["Jira", "Logging, tracking and retesting defects properly."],
   ["API & SQL", "Postman requests (GET, POST, PUT, DELETE) and validating data with SQL."],
@@ -114,7 +112,7 @@ const Home = () => {
                   <div><dt className="inline font-semibold text-gray-900">What it was given for: </dt><dd className="inline">{cert.forWhat}</dd></div>
                   <div><dt className="inline font-semibold text-gray-900">Issued by: </dt><dd className="inline">{cert.issuer}</dd></div>
                   <div><dt className="inline font-semibold text-gray-900">Issue date: </dt><dd className="inline">{cert.date}</dd></div>
-                  {cert.credential && (<div><dt className="inline font-semibold text-gray-900">Credential: </dt><dd className="inline"><a className="font-semibold text-emerald-700 hover:underline" href={cert.credential} target="_blank" rel="noreferrer">View credential →</a></dd></div>)}
+                  {cert.credential && (<div><dt className="inline font-semibold text-gray-900">Credential: </dt><dd className="inline"><a className="font-semibold text-emerald-700 hover:underline" href={cert.credential} target="_blank" rel="noreferrer">View on LinkedIn →</a></dd></div>)}
                 </dl>
               </article>
             ))}
