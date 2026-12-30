@@ -57,19 +57,17 @@ const Home = () => {
     <div className="w-full">
       <section className="flex min-h-[82vh] flex-col items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-gray-100 px-6 pb-16 pt-16 text-center dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
         
-        <p className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-1.5 text-sm font-semibold text-white"><span className="h-2 w-2 rounded-full bg-white" />Open to Work</p>
-        <h1 className="mb-4 mt-4 text-4xl font-extrabold leading-tight text-gray-900 sm:text-5xl md:text-6xl">Hi, I&apos;m <span className="text-emerald-700">Vibhu N</span><br />Python QA Tester</h1>
-        <p className="mb-2 text-base font-medium text-gray-700 sm:text-lg">📍 Thoothukudi, Tamil Nadu — open to relocate anywhere in India</p>
+        <h1 className="mb-4 mt-4 text-4xl font-extrabold leading-tight text-gray-900 sm:text-5xl md:text-6xl">Hi, I&apos;m <span className="text-emerald-700">Vibhu N</span><br />Python QA Tester</h1> <p className="mb-2 text-base font-medium text-gray-700 sm:text-lg">📍 Thoothukudi, Tamil Nadu — open to relocate anywhere in India</p> <p className="mb-6 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-1.5 text-sm font-semibold text-white"><span className="h-2 w-2 rounded-full bg-white" />Open to Work</p>
         <p className="mb-6 max-w-3xl text-base text-gray-700 sm:text-lg md:text-xl">I build quality in with Python: Selenium and PyTest automation, API testing and sharp manual testing. As a 2025 fresher, I hunt bugs like a hero on a mission — with a cat supervising, of course. 🐱</p>
         <div className="mb-8 flex flex-wrap justify-center gap-2">
           {highlights.map((skill) => (<span key={skill} className="rounded-full bg-gray-900 px-4 py-1.5 text-sm font-semibold text-white">{skill}</span>))}
         </div>
         <div className="flex flex-col justify-center gap-4 sm:flex-row sm:flex-wrap">
           <a href="#projects" className="rounded-full bg-emerald-600 px-8 py-4 font-semibold text-white shadow-lg hover:bg-emerald-700">View Projects</a>
-          <a href="https://github.com/Vibhu7551" target="_blank" rel="noreferrer" className="rounded-full bg-gray-900 px-8 py-4 font-semibold text-white shadow-lg hover:bg-gray-700">GitHub</a>
-          <a href="https://www.linkedin.com/in/vibhu-n-b91b16217/" target="_blank" rel="noreferrer" className="rounded-full bg-[#0a66c2] px-8 py-4 font-semibold text-white shadow-lg hover:opacity-90">LinkedIn</a>
-          <Link to="/resume" className="rounded-full border border-gray-400 px-8 py-4 font-semibold text-gray-700 hover:border-emerald-600 hover:text-emerald-700">Resume</Link>
-          <button onClick={copyEmail} className="rounded-full border border-emerald-600 px-8 py-4 font-semibold text-emerald-700 hover:bg-emerald-50">{copied ? "Email copied ✓" : "Copy email"}</button>
+          <a href="https://github.com/Vibhu7551" target="_blank" rel="noreferrer" className="rounded-full bg-emerald-600 px-8 py-4 font-semibold text-white shadow-lg hover:bg-gray-700">GitHub</a>
+          <a href="https://www.linkedin.com/in/vibhu-n-b91b16217/" target="_blank" rel="noreferrer" className="rounded-full bg-emerald-600 px-8 py-4 font-semibold text-white shadow-lg hover:opacity-90">LinkedIn</a>
+          <Link to="/resume" className="rounded-full bg-emerald-600 px-8 py-4 font-semibold text-white shadow-lg">Resume</Link>
+          <button onClick={copyEmail} className="rounded-full bg-emerald-600 px-8 py-4 font-semibold text-white shadow-lg">{copied ? "Email copied ✓" : "Copy email"}</button>
         </div>
       </section>
 
