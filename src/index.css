@@ -61,6 +61,15 @@ html.dark { color-scheme: dark; }
 .dark main :is(h1, h2, h3, h4, h5, h6) { color: #f9fafb; }
 
 
+/* Outline buttons site-wide: transparent inside, accent border + text;
+   colour fills in on hover/focus and text turns white. Brand hovers
+   (LinkedIn blue / GitHub black) above still win for those buttons. */
+html body main button, html body main a[class*="rounded"], html body main span[class*="rounded-full"], html body nav button, html body footer button, html body footer a[class*="rounded"] { background-color: transparent !important; background-image: none !important; border: 2px solid #059669 !important; color: #047857 !important; box-shadow: none !important; transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+html.dark body main button, html.dark body main a[class*="rounded"], html.dark body main span[class*="rounded-full"], html.dark body nav button, html.dark body footer button, html.dark body footer a[class*="rounded"] { background-color: transparent !important; border-color: #10b981 !important; color: #34d399 !important; }
+html body main button:hover, html body main button:focus-visible, html body main a[class*="rounded"]:hover, html body main a[class*="rounded"]:focus-visible, html body main span[class*="rounded-full"]:hover, html body nav button:hover, html body footer button:hover, html body footer a[class*="rounded"]:hover { background-color: #059669 !important; border-color: #059669 !important; color: #ffffff !important; }
+/* Selected skill/filter stays filled green */
+html body main button[class*="bg-emerald-600"]:not([class*="px-8"]):not([class*="w-full"]) { background-color: #059669 !important; color: #ffffff !important; }
+
 /* Uniform emerald normally; brand colour on hover where a brand exists */
 html main a[class*="rounded"][href*="linkedin.com"]:hover, html main a[class*="rounded"][href*="linkedin.com"]:focus-visible { background-color: #0a66c2 !important; border-color: #0a66c2 !important; color: #ffffff !important; }
 html main a[class*="rounded"][href*="github.com"]:hover, html main a[class*="rounded"][href*="github.com"]:focus-visible { background-color: #111827 !important; border-color: #111827 !important; color: #ffffff !important; }
