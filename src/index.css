@@ -61,6 +61,10 @@ html.dark { color-scheme: dark; }
 .dark main :is(h1, h2, h3, h4, h5, h6) { color: #f9fafb; }
 
 
+html body main button[class] { background-color: transparent !important; border: 2px solid #059669 !important; color: #047857 !important; }
+html.dark body main button[class] { background-color: transparent !important; border-color: #10b981 !important; color: #34d399 !important; }
+html body main button[class]:hover, html body main button[class]:focus-visible { background-color: #059669 !important; border-color: #059669 !important; color: #ffffff !important; }
+
 /* Exceptions back to first style: Resume accordion cards + Home hero skill
    chips are solid filled, no green outline. Main buttons stay outline. */
 html body main section span[class*="rounded-full"][class*="px-4"] { background-color: #111827 !important; border-color: #111827 !important; color: #ffffff !important; }
