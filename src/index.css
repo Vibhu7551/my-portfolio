@@ -61,6 +61,19 @@ html.dark { color-scheme: dark; }
 .dark main :is(h1, h2, h3, h4, h5, h6) { color: #f9fafb; }
 
 
+/* Every button / chip / link-button turns emerald on hover, both modes */
+nav a, nav button, main button, main a[class*="rounded"], main span[class*="rounded-full"], footer a, footer button { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+main button:hover, main a[class*="rounded"]:hover, footer button:hover, footer a[class*="rounded"]:hover { background-color: #047857 !important; background-image: none !important; color: #ffffff !important; border-color: #047857 !important; }
+nav button:hover { background-color: #059669 !important; color: #ffffff !important; border-color: #059669 !important; }
+nav a:hover, footer a:hover { color: #34d399 !important; }
+nav a:not([class*="text-"]):hover { background-color: rgba(16,185,129,.15); border-radius: .5rem; }
+main a:not([class*="rounded"]):hover { color: #047857 !important; text-decoration: underline; }
+.dark main a:not([class*="rounded"]):hover { color: #34d399 !important; }
+
+/* Visible keyboard focus everywhere */
+nav a:focus-visible, nav button:focus-visible, main button:focus-visible, main a:focus-visible, footer a:focus-visible, footer button:focus-visible { outline: 3px solid #10b981 !important; outline-offset: 2px; }
+main button:focus-visible, main a[class*="rounded"]:focus-visible { background-color: #047857 !important; color: #ffffff !important; }
+
 /* Saturated accent buttons must stay saturated in dark mode (the light-bg
    substring rules above would otherwise match e.g. hover:bg-emerald-500). */
 .dark main :is([class*="bg-emerald-500"], [class*="bg-emerald-600"], [class*="bg-emerald-700"], [class*="bg-green-500"], [class*="bg-green-600"]) { background-color: #059669 !important; color: #ffffff !important; }
