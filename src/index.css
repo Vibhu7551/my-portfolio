@@ -12,14 +12,63 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
 }
 
-/* Site-wide dark mode: soften the existing light pages/cards */
+/*
+  Site-wide dark mode.
+  Earlier rules only matched exact classes like .bg-white, so cards using
+  translucent/light variants (bg-white/80, bg-emerald-50, light gradients)
+  stayed light while their text was turned white. The attribute-substring
+  selectors below catch every light background variant, so in dark mode
+  every card/section is dark with light text.
+*/
 html.dark { color-scheme: dark; }
 .dark body { background-color: #0b1120; }
-.dark .bg-white, .dark .bg-gray-50 { background-color: #1f2937 !important; }
-.dark .bg-gray-100, .dark .bg-purple-50, .dark .bg-blue-50, .dark .bg-pink-50, .dark .bg-green-50 { background-color: #111827 !important; }
-.dark .bg-purple-100, .dark .bg-blue-100, .dark .bg-pink-100, .dark .bg-green-100, .dark .bg-indigo-100 { background-color: #374151 !important; color: #f3f4f6 !important; }
-.dark .text-gray-900, .dark .text-gray-800, .dark .text-black { color: #f9fafb !important; }
-.dark .text-gray-700, .dark .text-gray-600, .dark .text-gray-500 { color: #d1d5db !important; }
-.dark .border-gray-200, .dark .border-gray-300 { border-color: #374151 !important; }
-.dark input, .dark textarea, .dark select { background-color: #111827; color: #f9fafb; border-color: #4b5563; }
-.dark .shadow, .dark .shadow-md, .dark .shadow-lg, .dark .shadow-xl { box-shadow: 0 10px 25px rgba(0,0,0,.45) !important; }
+.dark main { color: #e5e7eb; }
+
+/* Light page/section/card gradients -> dark gradient (buttons keep theirs) */
+.dark main :not(a):not(button)[class*="bg-gradient-to"] {
+  background-image: linear-gradient(135deg, #0b1120, #111827 55%, #1f2937) !important;
+}
+
+/* Every light background utility, incl. opacity variants like bg-white/80 */
+.dark main :is(
+  [class*="bg-white"],
+  [class*="bg-gray-50"], [class*="bg-gray-100"], [class*="bg-gray-200"], [class*="bg-gray-300"],
+  [class*="bg-slate-50"], [class*="bg-slate-100"], [class*="bg-slate-200"], [class*="bg-slate-300"],
+  [class*="bg-zinc-50"], [class*="bg-zinc-100"], [class*="bg-zinc-200"], [class*="bg-zinc-300"],
+  [class*="bg-neutral-50"], [class*="bg-neutral-100"], [class*="bg-neutral-200"], [class*="bg-neutral-300"],
+  [class*="bg-stone-50"], [class*="bg-stone-100"], [class*="bg-stone-200"], [class*="bg-stone-300"],
+  [class*="bg-emerald-50"], [class*="bg-emerald-100"], [class*="bg-emerald-200"], [class*="bg-emerald-300"],
+  [class*="bg-green-50"], [class*="bg-green-100"], [class*="bg-green-200"], [class*="bg-green-300"],
+  [class*="bg-teal-50"], [class*="bg-teal-100"], [class*="bg-teal-200"], [class*="bg-teal-300"],
+  [class*="bg-cyan-50"], [class*="bg-cyan-100"], [class*="bg-cyan-200"], [class*="bg-cyan-300"],
+  [class*="bg-sky-50"], [class*="bg-sky-100"], [class*="bg-sky-200"], [class*="bg-sky-300"],
+  [class*="bg-blue-50"], [class*="bg-blue-100"], [class*="bg-blue-200"], [class*="bg-blue-300"],
+  [class*="bg-indigo-50"], [class*="bg-indigo-100"], [class*="bg-indigo-200"], [class*="bg-indigo-300"],
+  [class*="bg-violet-50"], [class*="bg-violet-100"], [class*="bg-violet-200"], [class*="bg-violet-300"],
+  [class*="bg-purple-50"], [class*="bg-purple-100"], [class*="bg-purple-200"], [class*="bg-purple-300"],
+  [class*="bg-fuchsia-50"], [class*="bg-fuchsia-100"], [class*="bg-fuchsia-200"], [class*="bg-fuchsia-300"],
+  [class*="bg-pink-50"], [class*="bg-pink-100"], [class*="bg-pink-200"], [class*="bg-pink-300"],
+  [class*="bg-rose-50"], [class*="bg-rose-100"], [class*="bg-rose-200"], [class*="bg-rose-300"],
+  [class*="bg-red-50"], [class*="bg-red-100"], [class*="bg-red-200"], [class*="bg-red-300"],
+  [class*="bg-orange-50"], [class*="bg-orange-100"], [class*="bg-orange-200"], [class*="bg-orange-300"],
+  [class*="bg-amber-50"], [class*="bg-amber-100"], [class*="bg-amber-200"], [class*="bg-amber-300"],
+  [class*="bg-yellow-50"], [class*="bg-yellow-100"], [class*="bg-yellow-200"], [class*="bg-yellow-300"],
+  [class*="bg-lime-50"], [class*="bg-lime-100"], [class*="bg-lime-200"], [class*="bg-lime-300"]
+) { background-color: #1f2937 !important; color: #f3f4f6; }
+
+/* Headings / body / muted neutral text -> light */
+.dark main :is([class*="text-gray-"], [class*="text-slate-"], [class*="text-zinc-"], [class*="text-neutral-"], [class*="text-stone-"], [class*="text-black"]) { color: #e5e7eb !important; }
+.dark main :is(h1, h2, h3, h4, h5, h6) { color: #f9fafb; }
+
+/* Accent text -> lightened version of the same hue, readable on dark */
+.dark main :is([class*="text-emerald-"], [class*="text-green-"], [class*="text-teal-"], [class*="text-lime-"]) { color: #34d399 !important; }
+.dark main :is([class*="text-blue-"], [class*="text-sky-"], [class*="text-cyan-"]) { color: #7dd3fc !important; }
+.dark main :is([class*="text-indigo-"], [class*="text-violet-"], [class*="text-purple-"], [class*="text-fuchsia-"]) { color: #c4b5fd !important; }
+.dark main :is([class*="text-pink-"], [class*="text-rose-"], [class*="text-red-"]) { color: #fda4af !important; }
+.dark main :is([class*="text-amber-"], [class*="text-yellow-"], [class*="text-orange-"]) { color: #fcd34d !important; }
+
+/* Borders, forms, shadows */
+.dark main :is([class*="border-gray-"], [class*="border-slate-"], [class*="border-emerald-1"], [class*="border-emerald-2"]) { border-color: #374151 !important; }
+.dark input, .dark textarea, .dark select { background-color: #111827 !important; color: #f9fafb !important; border-color: #4b5563 !important; }
+.dark input::placeholder, .dark textarea::placeholder { color: #9ca3af; }
+.dark .shadow, .dark .shadow-md, .dark .shadow-lg, .dark .shadow-xl, .dark .shadow-2xl { box-shadow: 0 10px 25px rgba(0,0,0,.45) !important; }
