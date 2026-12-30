@@ -61,6 +61,13 @@ html.dark { color-scheme: dark; }
 .dark main :is(h1, h2, h3, h4, h5, h6) { color: #f9fafb; }
 
 
+/* One consistent emerald style for pill link-button groups on every page
+   (Home CTAs, Contact GitHub/LinkedIn, resume download). Hover darkens. */
+main a[class*="rounded-full"] { background-color: #059669 !important; background-image: none !important; color: #ffffff !important; border-color: #059669 !important; }
+main a[class*="rounded-full"]:hover, main a[class*="rounded-full"]:focus-visible { background-color: #047857 !important; color: #ffffff !important; }
+.dark main a[class*="rounded-full"] { background-color: #059669 !important; color: #ffffff !important; }
+.dark main a[class*="rounded-full"]:hover { background-color: #10b981 !important; }
+
 /* Every button / chip / link-button turns emerald on hover, both modes */
 nav a, nav button, main button, main a[class*="rounded"], main span[class*="rounded-full"], footer a, footer button { transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
 main button:hover, main a[class*="rounded"]:hover, footer button:hover, footer a[class*="rounded"]:hover { background-color: #047857 !important; background-image: none !important; color: #ffffff !important; border-color: #047857 !important; }
