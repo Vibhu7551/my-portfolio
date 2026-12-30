@@ -44,27 +44,6 @@ const learning = [
   ["Selenium + PyTest", "Page Object Model framework for login, cart and checkout flows."],
 ];
 
-// Original avatar illustration (no photo): a QA tester hunting bugs, cat on duty.
-function Avatar() {
-  return (
-    <svg viewBox="0 0 220 220" role="img" aria-label="Illustrated avatar of Vibhu, a QA tester with a cat, hunting a bug" className="h-44 w-44 sm:h-52 sm:w-52">
-      <circle cx="110" cy="110" r="104" fill="#ecfdf5" />
-      <circle cx="110" cy="110" r="104" fill="none" stroke="#059669" strokeWidth="3" strokeDasharray="4 8" />
-      <circle cx="96" cy="78" r="30" fill="#f2c9a0" />
-      <path d="M66 72a30 30 0 0 1 60 0l-4-16a34 34 0 0 0-52 0z" fill="#1f2937" />
-      <circle cx="86" cy="80" r="3.5" fill="#1f2937" /><circle cx="106" cy="80" r="3.5" fill="#1f2937" />
-      <path d="M86 94q10 8 20 0" fill="none" stroke="#1f2937" strokeWidth="3" strokeLinecap="round" />
-      <path d="M58 176c4-34 20-50 38-50s34 16 38 50z" fill="#111827" />
-      <path d="M88 130l8 14 8-14" fill="none" stroke="#10b981" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="146" cy="128" r="24" fill="none" stroke="#059669" strokeWidth="7" />
-      <line x1="163" y1="146" x2="184" y2="168" stroke="#059669" strokeWidth="9" strokeLinecap="round" />
-      <g fill="#374151"><ellipse cx="146" cy="130" rx="9" ry="12" /><circle cx="146" cy="115" r="6" /></g>
-      <path d="M137 124l-12-7M137 136l-13 3M155 124l12-7M155 136l13 3" stroke="#374151" strokeWidth="3" strokeLinecap="round" />
-      <g><path d="M34 188c0-16 10-26 24-26s24 10 24 26z" fill="#4b5563" /><path d="M42 168l-4-14 14 8zM74 168l4-14-14 8z" fill="#4b5563" /><circle cx="50" cy="180" r="3" fill="#fff" /><circle cx="66" cy="180" r="3" fill="#fff" /><path d="M82 186q18 2 16-14" fill="none" stroke="#4b5563" strokeWidth="5" strokeLinecap="round" /></g>
-    </svg>
-  );
-}
-
 const filters = ["All", "QA Automation", "Python"];
 
 const Home = () => {
@@ -76,9 +55,9 @@ const Home = () => {
   };
   return (
     <div className="w-full">
-      <section className="flex min-h-[90vh] flex-col items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-gray-100 px-6 pb-16 pt-16 text-center dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
-        <Avatar />
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-1.5 text-sm font-semibold text-white"><span className="h-2 w-2 rounded-full bg-white" />Open to Work</p>
+      <section className="flex min-h-[82vh] flex-col items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-gray-100 px-6 pb-16 pt-16 text-center dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
+        
+        <p className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-1.5 text-sm font-semibold text-white"><span className="h-2 w-2 rounded-full bg-white" />Open to Work</p>
         <h1 className="mb-4 mt-4 text-4xl font-extrabold leading-tight text-gray-900 sm:text-5xl md:text-6xl">Hi, I&apos;m <span className="text-emerald-700">Vibhu N</span><br />Python QA Tester</h1>
         <p className="mb-2 text-base font-medium text-gray-700 sm:text-lg">📍 Thoothukudi, Tamil Nadu — open to relocate anywhere in India</p>
         <p className="mb-6 max-w-3xl text-base text-gray-700 sm:text-lg md:text-xl">I build quality in with Python: Selenium and PyTest automation, API testing and sharp manual testing. As a 2025 fresher, I hunt bugs like a hero on a mission — with a cat supervising, of course. 🐱</p>
