@@ -2,3 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+html { scroll-behavior: smooth; }
+
+/* Scroll fade-in (sections get .reveal from App.js) */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Site-wide dark mode: soften the existing light pages/cards */
+html.dark { color-scheme: dark; }
+.dark body { background-color: #0b1120; }
+.dark .bg-white, .dark .bg-gray-50 { background-color: #1f2937 !important; }
+.dark .bg-gray-100, .dark .bg-purple-50, .dark .bg-blue-50, .dark .bg-pink-50, .dark .bg-green-50 { background-color: #111827 !important; }
+.dark .bg-purple-100, .dark .bg-blue-100, .dark .bg-pink-100, .dark .bg-green-100, .dark .bg-indigo-100 { background-color: #374151 !important; color: #f3f4f6 !important; }
+.dark .text-gray-900, .dark .text-gray-800, .dark .text-black { color: #f9fafb !important; }
+.dark .text-gray-700, .dark .text-gray-600, .dark .text-gray-500 { color: #d1d5db !important; }
+.dark .border-gray-200, .dark .border-gray-300 { border-color: #374151 !important; }
+.dark input, .dark textarea, .dark select { background-color: #111827; color: #f9fafb; border-color: #4b5563; }
+.dark .shadow, .dark .shadow-md, .dark .shadow-lg, .dark .shadow-xl { box-shadow: 0 10px 25px rgba(0,0,0,.45) !important; }
