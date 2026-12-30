@@ -60,6 +60,24 @@ html.dark { color-scheme: dark; }
 .dark main :is([class*="text-gray-"], [class*="text-slate-"], [class*="text-zinc-"], [class*="text-neutral-"], [class*="text-stone-"], [class*="text-black"]) { color: #e5e7eb !important; }
 .dark main :is(h1, h2, h3, h4, h5, h6) { color: #f9fafb; }
 
+
+/* Saturated accent buttons must stay saturated in dark mode (the light-bg
+   substring rules above would otherwise match e.g. hover:bg-emerald-500). */
+.dark main :is([class*="bg-emerald-500"], [class*="bg-emerald-600"], [class*="bg-emerald-700"], [class*="bg-green-500"], [class*="bg-green-600"]) { background-color: #059669 !important; color: #ffffff !important; }
+.dark main :is([class*="bg-blue-500"], [class*="bg-blue-600"]) { background-color: #2563eb !important; color: #ffffff !important; }
+.dark main :is([class*="bg-indigo-500"], [class*="bg-indigo-600"], [class*="bg-purple-500"], [class*="bg-purple-600"]) { background-color: #4f46e5 !important; color: #ffffff !important; }
+.dark main :is([class*="bg-pink-500"], [class*="bg-pink-600"], [class*="bg-rose-500"], [class*="bg-red-500"], [class*="bg-red-600"]) { background-color: #db2777 !important; color: #ffffff !important; }
+
+/* Resume download button: emerald accent, stands out in both modes */
+main a[download] { background-color: #059669 !important; color: #ffffff !important; box-shadow: 0 10px 25px rgba(5,150,105,.35); }
+main a[download]:hover { background-color: #047857 !important; }
+.dark main a[download] { background-color: #10b981 !important; color: #ffffff !important; }
+.dark main a[download]:hover { background-color: #059669 !important; }
+
+/* Skill/chip buttons turn green on hover (About Tech Stack, Home filters/chips);
+   the selected/active one already stays green via its own classes. */
+main button:not([class*="w-full"]), main span[class*="rounded-full"] { transition: background-color .2s ease, color .2s ease; }
+main button:not([class*="w-full"]):hover, main button:not([class*="w-full"]):focus-visible, main span[class*="rounded-full"]:hover { background-color: #059669 !important; color: #ffffff !important; }
 /* Accent text -> lightened version of the same hue, readable on dark */
 .dark main :is([class*="text-emerald-"], [class*="text-green-"], [class*="text-teal-"], [class*="text-lime-"]) { color: #34d399 !important; }
 .dark main :is([class*="text-blue-"], [class*="text-sky-"], [class*="text-cyan-"]) { color: #7dd3fc !important; }
