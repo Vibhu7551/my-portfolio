@@ -1,102 +1,31 @@
-import React from "react";
+import React, { useState } from "react";
+
+const sections = [
+  { title: "Profile", body: "Python-first, entry-level QA tester and 2025 fresher focused on Selenium and PyTest automation, API testing and structured manual testing. I write clear test cases, report defects carefully and build Page Object Model automation that catches regressions early." },
+  { title: "Core Skills", body: "Python, Selenium, PyTest, API Testing, Manual Testing, Page Object Model, Test Case Design, Defect Reporting. Supporting web knowledge: React, Node.js, JavaScript and HTML." },
+  { title: "Projects", body: "Selenium PyTest QA Framework - Python automation with the Page Object Model covering login, cart and checkout flows (github.com/Vibhu7551/selenium-pytest-qa-framework). Flappy Bird - Python game that strengthened logic, debugging and exploratory-testing thinking (github.com/Vibhu7551/Flappy-Bird)." },
+  { title: "What I Bring", body: "A fresher's energy with modern QA habits: coverage thinking, edge-case curiosity, reproducible bug reports and fast, honest feedback for the team." },
+];
 
 const Resume = () => {
+  const [open, setOpen] = useState(0);
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-pink-200 via-purple-200 to-blue-200 p-10">
-      <div className="max-w-5xl mx-auto  rounded-2xl p-10">
-        {/* Header */}
+    <div className="min-h-screen bg-gradient-to-br from-emerald-100 via-sky-100 to-violet-200 py-16 px-4">
+      <div className="max-w-4xl mx-auto bg-white/70 backdrop-blur-md shadow-xl rounded-3xl p-6 sm:p-10">
         <div className="text-center mb-10">
-          <h1 className="text-4xl font-extrabold text-gray-800">Vibhu N</h1>
-          <p className="text-lg text-gray-600">Web Developer & AI Enthusiast</p>
-          <a
-            href={`${process.env.PUBLIC_URL}/resume.pdf`}
-            download="Vibhu-Resume.pdf"
-            className="mt-4 inline-block px-6 py-3 border border-gray-400 text-gray-700 rounded-lg 
-              font-semibold hover:bg-gray-700 hover:text-white transition"
-          >
-             Download Resume
-          </a>
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900">Vibhu N</h1>
+          <p className="text-lg text-emerald-700 font-semibold mt-2">Python QA Tester - Selenium, PyTest, API Testing</p>
+          <p className="text-gray-600 mt-1">Entry-level QA tester | 2025 fresher | vibhu7551@gmail.com</p>
+          <a href={`${process.env.PUBLIC_URL}/Vibhu_N_QA_Automation_Resume.pdf`} download="Vibhu_N_QA_Automation_Resume.pdf" className="mt-6 inline-block px-8 py-3 bg-emerald-600 text-white rounded-full font-semibold shadow-lg transition hover:-translate-y-1 hover:bg-emerald-500">Download QA Resume</a>
         </div>
-
-        {/* Profile */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold text-black-700 mb-3">Profile</h2>
-          <p className="text-black-700 leading-relaxed">
-            Enthusiastic and detail-oriented web developer with a strong foundation in
-            WordPress development. Passionate about creating responsive, user-friendly
-            websites with clean designs and efficient functionality. Skilled in front-end
-            customization, theme development, and plugin integration. Eager to apply
-            technical skills and creativity to real-world projects while continuously
-            learning and improving.
-          </p>
-        </section>
-
-        {/* Education */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold text-black-700 mb-3">Education</h2>
-          <div className="space-y-4">
-            <div className=" rounded-lg p-4 ">
-              <h3 className="font-semibold">B.E Computer Science and Engineering</h3>
-              <p className="text-gray-600">SRM Valliammai Engineering College (2021 – 2025, Chennai)</p>
-            </div>
-            <div className=" rounded-lg p-4 ">
-              <h3 className="font-semibold">12th</h3>
-              <p className="text-gray-600">Karapettai Boys Hr. Sec. School (2020 – 2021, Thoothukudi)</p>
-            </div>
-            <div className="rounded-lg p-4 ">
-              <h3 className="font-semibold">10th</h3>
-              <p className="text-gray-600">Karapettai Boys Hr. Sec. School (2018 – 2019, Thoothukudi)</p>
-            </div>
+        {sections.map((section, index) => (
+          <div key={section.title} className="mb-4 rounded-2xl bg-white shadow transition hover:shadow-lg">
+            <button onClick={() => setOpen(open === index ? -1 : index)} className="w-full flex justify-between items-center px-6 py-4 text-left text-xl font-bold text-gray-900">
+              {section.title}<span>{open === index ? "-" : "+"}</span>
+            </button>
+            {open === index && <p className="px-6 pb-6 text-gray-700 leading-relaxed">{section.body}</p>}
           </div>
-        </section>
-
-        {/* Projects */}
-        <section className="mb-10">
-          <h2 className="text-2xl font-bold text-black-700 mb-3">Projects</h2>
-          <ul className="list-disc list-inside text-gray-700">
-            <li>Palm Leaves Manuscript Recognition using Capsule Networks (Deep Learning)</li>
-            <li>Flappy Bird 2D Game using Python</li>
-          </ul>
-        </section>
-        {/* Technical Skills */}
-<section className="mb-10">
-  <h2 className="text-2xl font-bold text-black-700 mb-3">Technical Skills</h2>
-  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-    {[
-      "Python",
-      "HTML",
-      "CSS",
-      "Node.js",
-      "React",
-      "JavaScript",
-      "MySQL",
-      "MS Office",
-    ].map((skill, i) => (
-      <div
-        key={i}
-        className="px-4 py-3 bg-white text-black-700 rounded-lg text-sm font-medium text-center shadow-sm hover:shadow-md "
-      >
-        {skill}
-      </div>
-    ))}
-  </div>
-</section>
-
-{/* Key Strengths */}
-<section className="mb-10">
-  <h2 className="text-2xl font-bold text-black-700 mb-3">Key Strengths</h2>
-  <p className="text-gray-700 leading-relaxed"> • Quick learner</p>
-  <p className="text-gray-700 leading-relaxed"> • Good team player</p>
-  <p className="text-gray-700 leading-relaxed">• Problem-Solving </p>
-  <p className="text-gray-700 leading-relaxed"> • Good Communication skill </p>
-</section>
-{/* Languages */}
-<section>
-  <h2 className="text-2xl font-bold text-black-700 mb-3">Languages</h2>
-  <p className="text-gray-700 leading-relaxed"> • Tamil </p>
-  <p className="text-gray-700 leading-relaxed"> • English</p>
-</section>
-
+        ))}
       </div>
     </div>
   );
